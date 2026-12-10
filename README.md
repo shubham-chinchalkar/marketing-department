@@ -1,5 +1,7 @@
 # The Complete Marketing Department
 
+[![Tests](https://github.com/shubham-chinchalkar/marketing-department/actions/workflows/ci.yml/badge.svg)](https://github.com/shubham-chinchalkar/marketing-department/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/shubham-chinchalkar/marketing-department?display_name=tag)](https://github.com/shubham-chinchalkar/marketing-department/releases)
+
 A marketing team inside Claude, for founders, consultants, coaches and small teams who are also running the business.
 
 **17 skills** (specialists), a **guided setup** that writes your Marketing HQ for you, a **Monday routine** and a **scorecard**. About an hour to set up. No coding needed. Free and open source (MIT).

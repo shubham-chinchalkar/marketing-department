@@ -1,0 +1,9 @@
+# Never commit your own data or keys
+.env
+*.env
+output/
+my-hq/
+my-scorecard*.xlsx
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,3 @@
+# Only needed for the model step and for reading .xlsx files directly.
+anthropic>=0.40
+openpyxl>=3.1

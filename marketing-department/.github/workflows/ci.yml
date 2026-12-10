@@ -1,0 +1,21 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s automation/tests -v
+      - name: Skills build and validate
+        run: python3 scripts/build_skills.py
+      - name: Built zips are up to date
+        run: git diff --exit-code -- dist docs/downloads

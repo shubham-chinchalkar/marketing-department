@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Complete Marketing Department: a marketing team inside Claude</title>
+<meta name="description" content="13 Claude skills, a guided setup and a Monday routine that run a one-person marketing department. Free and open source.">
+<style>
+:root{--bg:#faf7f2;--ink:#1d2420;--mute:#5b655f;--line:#e2dccf;--card:#fffdf9;--green:#1f5d4a;--green2:#2f7d65;--tint:#e8f1ec;--amber:#b4571a;--amberbg:#fbeee3;--r:12px;--shadow:0 1px 2px rgba(29,36,32,.06),0 6px 20px rgba(29,36,32,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#141a17;--ink:#eae7df;--mute:#a1aca5;--line:#2d3832;--card:#1b231f;--green:#6fc2a5;--green2:#8fd6bc;--tint:#1f2e27;--amber:#f0a56d;--amberbg:#2c2118;--shadow:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+h1,h2,h3,button,.nav,label,.tag,input,select,textarea,.mono{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:14px}
+.nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px}
+.nav b{margin-right:auto}
+.nav a{text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.hero{padding:64px 0 36px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+.hero p{font-size:20px;max-width:640px;color:var(--mute);margin:0 0 26px}
+.btn{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:inline-block;border:0;background:var(--green);color:#fff;font-size:16px;font-weight:600;padding:12px 20px;border-radius:10px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--green2)}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.small{font-size:14px;padding:8px 14px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-family:system-ui,sans-serif}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font-size:30px;color:var(--ink)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+section h2{font-size:30px;margin:0 0 6px;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 24px;max-width:680px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.skill{padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.skill:hover,.skill[aria-pressed=true]{border-color:var(--green);background:var(--tint)}
+.skill small{display:block;color:var(--mute);font:13px/1.3 system-ui,sans-serif}
+.skill strong{font:600 15px/1.3 system-ui,sans-serif}
+.demo{margin-top:18px;padding:22px;display:grid;gap:16px}
+.demo h3{margin:0;font-size:20px}
+.cols{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);font-size:15px}
+.box h4{margin:0 0 6px;font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.box pre{white-space:pre-wrap;margin:0;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--amberbg);color:var(--amber);border-radius:99px;padding:3px 10px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 26px}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.step{padding:22px 24px;margin-bottom:16px}
+.step header{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--green);font:700 16px/34px system-ui,sans-serif;text-align:center}
+.step.done .num{background:var(--green);color:#fff}
+.step h3{margin:0;font-size:21px}
+.step .sub{margin:2px 0 0;color:var(--mute);font-size:15px}
+.step .body{margin:14px 0 0 48px}
+@media(max-width:600px){.step .body{margin-left:0}}
+.step ol,.step ul{padding-left:20px;margin:8px 0}
+.step li{margin:5px 0}
+.dl{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin:12px 0}
+.dl a{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;text-decoration:none;font:14px system-ui,sans-serif;color:var(--ink)}
+.dl a:hover{border-color:var(--green)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font:15px system-ui,sans-serif;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--green)}
+form.hq fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:12px 16px 16px;background:var(--bg)}
+form.hq legend{font:600 14px system-ui,sans-serif;padding:0 8px;color:var(--green)}
+form.hq label{display:block;font:600 14px system-ui,sans-serif;margin:12px 0 4px}
+form.hq label span{font-weight:400;color:var(--mute)}
+form.hq input,form.hq textarea{width:100%;font:15px/1.5 system-ui,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+form.hq textarea{min-height:76px;resize:vertical}
+form.hq input:focus,form.hq textarea:focus{outline:2px solid var(--green2);outline-offset:1px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.prompt{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.prompt code{flex:1;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.note{background:var(--amberbg);border-left:4px solid var(--amber);padding:10px 14px;border-radius:6px;font-size:15px;margin:14px 0}
+.ok{color:var(--green);font:600 14px system-ui,sans-serif}
+details{margin:8px 0}summary{cursor:pointer;font:600 15px system-ui,sans-serif}
+footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;font-family:system-ui,sans-serif}
+.sr{position:absolute;left:-9999px}
+:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Page"><div class="wrap"><b>Marketing Department</b><a href="#demo">Demo</a><a href="#setup">Set up</a><a href="#automate">Automate</a><a href="#help">Help</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tag">Free and open source (MIT)</span>
+  <h1>A marketing team inside Claude, for people who are also running the business.</h1>
+  <p>Thirteen skills, a guided setup that interviews you and writes your Marketing HQ, a Monday routine and a scorecard. About an hour to set up. No coding.</p>
+  <a class="btn" href="#setup">Start the setup</a> <a class="btn ghost" href="#demo">See it working first</a>
+  <div class="stats" aria-label="What's included"><div><b>13</b>skills</div><div><b>10</b>HQ files, built for you</div><div><b>2</b>frameworks built into every skill</div><div><b>30 min</b>a week</div></div>
+</div></header>
+
+<section id="demo"><div class="wrap">
+  <h2>See what each specialist does</h2>
+  <p class="lede">Pick a role. The examples use a made-up bookkeeping firm for creative agencies. They're written by hand to show the shape of each answer, not produced live, and your own HQ makes the real thing sound like you.</p>
+  <div class="grid" id="skillGrid" role="group" aria-label="Skills"></div>
+  <div class="card demo" id="demoCard" aria-live="polite"></div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <h2>Set it up in five steps</h2>
+  <p class="lede">Do them in order. Each step ticks itself off and your progress is remembered in this browser.</p>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+  <article class="card step" data-step="1"><header><div class="num">1</div><div><h3>Download the skills</h3><p class="sub">Thirteen small zip files. Keep them zipped.</p></div></header>
+    <div class="body">
+      <p><a class="btn small" href="downloads/all-skills.zip" download>Download all 13 (one zip)</a></p>
+      <details><summary>Or download one at a time</summary><div class="dl" id="dlList"></div></details>
+      <p style="font-size:15px;color:var(--mute)">Starting small? Install <b>Marketing Team Lead</b>, <b>Weekly Marketing Review</b> and <b>Brand Guard</b> first.</p>
+      <label class="chk"><input type="checkbox" data-done="1"> I've downloaded them</label>
+    </div></article>
+
+  <article class="card step" data-step="2"><header><div class="num">2</div><div><h3>Add them to Claude</h3><p class="sub">About two minutes per skill.</p></div></header>
+    <div class="body"><ol>
+      <li>If you downloaded the combined zip, unzip it once. You'll see one zip per skill. <b>Don't unzip those.</b></li>
+      <li>In Claude, open <b>Settings</b> and make sure file creation and code execution is switched on (on Team or Enterprise plans your admin controls this).</li>
+      <li>Open the <b>Skills</b> area (under Customize), choose to add or upload a skill, and pick one skill zip. Repeat for each one.</li>
+      <li>Check each skill is switched on in the list.</li>
+    </ol>
+    <p class="note">Claude's menus change from time to time, so wording may differ a little. If you get stuck, search "upload a skill" in Claude's Help Center.</p>
+    <label class="chk"><input type="checkbox" data-done="2"> My skills are installed and switched on</label></div></article>
+
+  <article class="card step" data-step="3"><header><div class="num">3</div><div><h3>Build your Marketing HQ</h3><p class="sub">Ten short files that make every skill sound like you. Takes 15 to 20 minutes.</p></div></header>
+    <div class="body">
+      <p>Answer what you can below. <b>Leave anything blank</b> and the file will say <i>[To confirm]</i> so nothing gets guessed. Your answers stay in your browser: nothing is sent anywhere, and the files are made on your computer.</p>
+      <form class="hq" id="hqForm" autocomplete="off"></form>
+      <p><button class="btn" id="makeHq" type="button">Create my 10 files</button> <button class="btn ghost small" id="clearHq" type="button">Clear my answers</button></p>
+      <p id="hqMsg" class="ok" role="status"></p>
+      <details><summary>Prefer to be interviewed by Claude instead?</summary><p>After step 2, open a chat and say <i>Build my Marketing HQ</i>. The HQ Builder skill will ask the same questions in short rounds.</p></details>
+      <label class="chk"><input type="checkbox" data-done="3"> I have my ten files</label>
+    </div></article>
+
+  <article class="card step" data-step="4"><header><div class="num">4</div><div><h3>Put your HQ in a Claude Project</h3><p class="sub">So every chat starts already knowing your business.</p></div></header>
+    <div class="body"><ol>
+      <li>In Claude, create a new <b>Project</b> called <b>Marketing HQ</b>.</li>
+      <li>Add all ten files to the project's knowledge.</li>
+      <li>Do all your marketing chats inside this project from now on.</li>
+    </ol>
+    <p>Try your first prompt there:</p>
+    <div class="prompt"><code>What should I focus on in my marketing this week?</code><button class="btn small ghost" data-copy>Copy</button></div>
+    <label class="chk"><input type="checkbox" data-done="4"> My project is set up</label></div></article>
+
+  <article class="card step" data-step="5"><header><div class="num">5</div><div><h3>Run your first Monday review</h3><p class="sub">The 30-minute habit that makes the rest work.</p></div></header>
+    <div class="body"><ol>
+      <li><a href="downloads/scorecard.xlsx" download>Download the scorecard</a> and open it in Excel or Google Sheets (upload it to Google Drive, then open with Google Sheets).</li>
+      <li>On <b>Weekly scorecard</b>, type over the grey example row with last week's numbers, and replace the yellow targets with your own.</li>
+      <li>Copy the summary table at the top of the sheet, then paste it into a chat in your project with this prompt:</li>
+    </ol>
+    <div class="prompt"><code>Run my Weekly Marketing Review. Here is my scorecard summary: [paste]</code><button class="btn small ghost" data-copy>Copy</button></div>
+    <p>Before anything you publish, try:</p>
+    <div class="prompt"><code>Check this before it goes live: [paste your draft]</code><button class="btn small ghost" data-copy>Copy</button></div>
+    <label class="chk"><input type="checkbox" data-done="5"> I've done my first review</label></div></article>
+  <p id="finish" class="ok" hidden>All set. Your department is running. Do the Monday review every week and add skills as you need them.</p>
+</div></section>
+
+<section id="automate"><div class="wrap">
+  <h2>Want it to run by itself?</h2>
+  <p class="lede">Optional. The Monday review can run on a schedule, read your scorecard, and send you the result. This part needs a little set-up and is best done once, with a helper if you prefer.</p>
+  <div class="cols">
+    <div class="box"><h4>What it does</h4>Reads your scorecard from a Google Sheet link, works out the numbers with code (so they're exact), asks Claude to write the review and three priorities, and can post it to Slack.</div>
+    <div class="box"><h4>What you need</h4>A private copy of the repository, an Anthropic API key, and your sheet published as CSV. Full steps are in <a id="autoDoc" href="https://github.com/">docs/AUTOMATION.md in the repository</a>.</div>
+  </div>
+  <p class="note"><b>Keep it private.</b> Run automation only in a private copy. Logs in a public repository are public, and they would show your marketing numbers.</p>
+</div></section>
+
+<section id="help"><div class="wrap">
+  <h2>Help</h2>
+  <details><summary>Is my data safe?</summary><p>The setup page works entirely in your browser. Your answers aren't uploaded. What you paste into Claude is handled under your own Claude plan's data settings, so check them before pasting client information.</p></details>
+  <details><summary>A skill isn't being used</summary><p>Open the skills list and check it's switched on. Then say what you want plainly, for example "Check this landing page before it goes live", and work inside your Marketing HQ project.</p></details>
+  <details><summary>Claude invented a result or quote</summary><p>It shouldn't: every skill is told to use placeholders. If it happens, don't publish it, and tell Claude to rewrite using only your proof bank. You always make the final call.</p></details>
+  <details><summary>Where do I report a problem?</summary><p>Open an issue on the GitHub repository.</p></details>
+</div></section>
+
+<footer><div class="wrap">MIT licence. Copyright (c) 2026 shubhamchinchalkar. The "Awareness Ladder" builds on the five stages of awareness described by Eugene Schwartz in <i>Breakthrough Advertising</i>. Not affiliated with Anthropic. This is a set of prompts and templates: it can't guarantee marketing results, and you're responsible for what you publish, including ad-platform rules.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var SKILLS=[
+{id:"marketing-team-lead",role:"Head of Marketing",name:"Marketing Team Lead",does:"Works out which specialist you need, hands the job over and plans your week around three priorities.",give:"A messy situation, a to-do list, or just \"what should I focus on?\"",get:"The right specialist's work, and one next step.",sample:{in:"I've got a lead magnet idea, no content plan, and two hours a week. Where do I start?",out:"This is a campaign brief job first, then repurposing.\n\nThis week (about 2 hours):\n1. Brief the lead magnet launch: 40 min, done when you have one page with a goal and a date.\n2. Draft the one story post that introduces it: 40 min, done when Brand Guard says Ready to go.\n3. Book next Monday's review: 5 min.\n\nPostpone: the website rewrite. It doesn't help this launch.\n\nNext step: paste your idea into the brief."}},
+{id:"hq-builder",role:"Head of Marketing",name:"HQ Builder",does:"Interviews you and writes the ten Marketing HQ files every other skill reads.",give:"Your site copy, posts you're proud of, reviews, and about 20 minutes.",get:"Ten short files, ready to upload to your Project."},
+{id:"brand-guard",role:"Brand Director",name:"Brand Guard",does:"Checks a draft against your voice, your approved claims and the Proof Pyramid, then fixes it.",give:"A draft post, ad, email or page.",get:"A verdict, a claims table and a fixed version.",sample:{in:"\"We're the leading bookkeepers for creative agencies, trusted by hundreds. Book a call.\"",out:"Verdict: Needs work\n\nClaims check\n- \"the leading\": no proof, Pyramid level 1. Needs press, an award or third-party data.\n- \"trusted by hundreds\": no number in the proof bank, level 1.\n\nFixed version\n\"We keep the books for 14 creative agencies. [add proof: client result, with permission] Book a 20-minute call.\"\n\nWhat changed: two claims were bigger than their proof, so one was made smaller and one got a placeholder."}},
+{id:"founder-brand-auditor",role:"Personal Brand Lead",name:"Founder Brand Auditor",does:"Reads your last 30 posts and tells you what you're really known for.",give:"Your last 30 posts, ideally with reach and engagement.",get:"What you're known for, the gap, and your next 10 posts.",sample:{in:"30 LinkedIn posts, 8 about tax deadlines, 6 about client stories, 16 about general business tips.",out:"Known for right now: \"a friendly accountant who shares tips\".\nWant to be known for: \"the bookkeeper creative agencies trust with cash flow\".\n\nThe gap: more than half your posts could belong to any accountant.\nWorking: client stories get the highest engagement rate (6 posts, small sample).\nDo less of: general business tips.\n\nNext 10 posts: 5 client stories, 3 cash-flow opinions, 2 how-tos, each with a hook and rung."}},
+{id:"repurposer",role:"Content Lead",name:"Repurposer",does:"Turns one proven piece into ten native pieces across at least two awareness rungs.",give:"The full text or transcript of your best piece.",get:"Ten ready-to-copy pieces and a two-week schedule."},
+{id:"conversion-copywriter",role:"Content Lead",name:"Conversion Copywriter",does:"Writes landing pages, sales emails and offer copy from your proof and your customers' words.",give:"The offer, the reader, the one action you want.",get:"Finished copy, three headline options and what to test first.",sample:{in:"Headline for a cash-flow health check for creative agencies.",out:"Headline: Know your agency's cash position for the next 90 days, in one call.\nSupporting line: A fixed-price cash-flow check for agencies with 5 to 30 staff.\n\nAlternatives\n1. Stop finding out about cash problems from your bank.\n2. The 90-day cash view your accountant never sends.\n3. Is your agency really as profitable as it feels?\n\nTest first: headline 1 against the current one."}},
+{id:"campaign-brief-writer",role:"Content Lead",name:"Campaign Brief Writer",does:"Turns an idea into a one-page brief before anyone writes a word.",give:"The idea, a goal, dates and budget.",get:"A one-page brief and a row for your Campaigns tab."},
+{id:"offer-designer",role:"Growth Lead",name:"Offer Designer",does:"Reworks the offer around the real reasons people say no.",give:"Your offer and objections from lost deals.",get:"Root causes, up to five changes, and what not to touch."},
+{id:"ad-angle-engine",role:"Ads Team",name:"Ad Angle Engine",does:"Creates six different Meta ad angles across the awareness ladder from your real proof.",give:"The offer, proof and what's running now.",get:"Hooks, text, scripts and a test plan."},
+{id:"google-ads-operator",role:"Ads Team",name:"Google Ads Operator",does:"Cleans up search terms, writes ads within the character limits and checks account health.",give:"A search terms report or campaign data.",get:"Negatives to paste, ad copy with counted characters, and top five fixes."},
+{id:"competitor-watch",role:"Competitor Analyst",name:"Competitor Watch",does:"Tells you what rivals changed since last month, and whether it matters.",give:"Rival pages and ads (or let Claude browse).",get:"What changed, what to do, and a new snapshot for file 07."},
+{id:"battlecard-builder",role:"Competitor Analyst",name:"Battlecard Builder",does:"Builds an honest one-page battlecard for a deal against one named rival.",give:"The rival and what the buyer said.",get:"Where you win, where they win, questions to ask and when to walk away."},
+{id:"weekly-marketing-review",role:"Data Analyst",name:"Weekly Marketing Review",does:"Reads your scorecard, flags what's unusual and sets three priorities.",give:"Your scorecard summary.",get:"A two-minute read-out and three priorities.",sample:{in:"Leads 24 (target 25), conversations 6, customers 2. Leads to conversations fell from 24% to 12% this week.",out:"The week in one line: leads held steady, but half as many became conversations.\n\nWeakest step: leads to conversations, 50% below its own usual rate.\n\nPriorities\n1. Offer Designer: review the last 5 lost leads for a pattern. Done when you've sorted the objections.\n2. Brand Guard: check the follow-up email against the original promise.\n3. Book conversations within 24 hours of every enquiry.\n\nCustomer numbers are small, so read them as counts."}}
+];
+var grid=document.getElementById("skillGrid"),card=document.getElementById("demoCard");
+function show(s){
+  [].forEach.call(grid.children,function(b){b.setAttribute("aria-pressed",b.dataset.id===s.id)});
+  card.textContent="";
+  var h=document.createElement("h3");h.textContent=s.name;card.appendChild(h);
+  var p=document.createElement("p");p.style.margin="0";p.textContent=s.does;card.appendChild(p);
+  function box(t,x,pre){var d=document.createElement("div");d.className="box";var h4=document.createElement("h4");h4.textContent=t;d.appendChild(h4);var e=document.createElement(pre?"pre":"div");e.textContent=x;d.appendChild(e);return d}
+  var c=document.createElement("div");c.className="cols";c.appendChild(box("You give it",s.give));c.appendChild(box("You get",s.get));card.appendChild(c);
+  if(s.sample){var tag=document.createElement("span");tag.className="tag";tag.textContent="Sample, written by hand (not live AI)";card.appendChild(tag);
+    var c2=document.createElement("div");c2.className="cols";c2.appendChild(box("Example input",s.sample.in,true));c2.appendChild(box("Example output",s.sample.out,true));card.appendChild(c2)}
+}
+SKILLS.forEach(function(s,i){var b=document.createElement("button");b.className="card skill";b.type="button";b.dataset.id=s.id;b.setAttribute("aria-pressed","false");
+  var st=document.createElement("strong");st.textContent=s.name;var sm=document.createElement("small");sm.textContent=s.role;b.appendChild(st);b.appendChild(sm);
+  b.addEventListener("click",function(){show(s)});grid.appendChild(b)});
+show(SKILLS[2]);
+var dl=document.getElementById("dlList");
+SKILLS.forEach(function(s){var a=document.createElement("a");a.href="downloads/"+s.id+".zip";a.download="";var n=document.createElement("span");n.textContent=s.name;var z=document.createElement("span");z.textContent=".zip";a.appendChild(n);a.appendChild(z);dl.appendChild(a)});
+
+// ---------- progress ----------
+var KEY="mkdept-progress-v1",KEYF="mkdept-answers-v1";
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var prog=load(KEY);
+function paint(){var n=0;[].forEach.call(document.querySelectorAll("[data-done]"),function(c){c.checked=!!prog[c.dataset.done];var st=c.closest(".step");st.classList.toggle("done",c.checked);if(c.checked)n++});
+  document.getElementById("bar").style.width=(n/5*100)+"%";document.getElementById("finish").hidden=n<5}
+[].forEach.call(document.querySelectorAll("[data-done]"),function(c){c.addEventListener("change",function(){prog[c.dataset.done]=c.checked;save(KEY,prog);paint()})});
+paint();
+
+// ---------- copy buttons ----------
+[].forEach.call(document.querySelectorAll("[data-copy]"),function(b){b.addEventListener("click",function(){
+  var t=b.previousElementSibling.textContent;
+  function ok(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1400)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok()})}else{fallback(t);ok()}})});
+function fallback(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a)}
+
+// ---------- HQ interview ----------
+var Q=[
+{g:"1 and 2. Your business and your customer",f:[
+ ["biz_sell","What do you sell, and what does it cost?","e.g. Monthly bookkeeping for creative agencies from 400 a month; a one-off cash-flow check for 900.","t"],
+ ["biz_how","How do people buy, and what's included?","Enquiry, call, proposal, start date...","t"],
+ ["cust_who","Who buys? Job title, size of business, situation.","","t"],
+ ["cust_problems","Their top 3 problems, in their own words.","Copy phrases from reviews, emails and calls.","t"],
+ ["cust_trigger","What makes them act now?","","t"],
+ ["cust_no","Why do others say no?","","t"]]},
+{g:"3 and 4. Positioning and voice",f:[
+ ["pos_cat","What category are you in?","","i"],
+ ["pos_diff","What makes you different from the alternatives?","","t"],
+ ["pos_known","The one thing you want to be known for.","","i"],
+ ["voice_how","How do you write? Describe it in a few words.","Warm, plain, a bit dry...","i"],
+ ["voice_use","Words and phrases you use.","","i"],
+ ["voice_avoid","Words and phrases you never use.","","i"],
+ ["voice_samples","Paste up to 5 of your best posts, emails or paragraphs.","Separate them with a blank line.","T"]]},
+{g:"5 and 6. Proof and claims",f:[
+ ["proof6","Level 6, independent: press, awards, third-party reviews, published data.","One per line, with where it came from.","t"],
+ ["proof5","Level 5, named client results (with permission).","Client | result in their words | OK to name? yes/no","t"],
+ ["proof4","Level 4, your own data.","Number | sample size | time period","t"],
+ ["proof3","Level 3, specific examples and stories (anonymised is fine).","","t"],
+ ["claims_ok","Claims you're happy to make publicly.","One per line. Each should match something above.","t"],
+ ["claims_no","Claims that are off-limits.","","t"]]},
+{g:"7 and 8. Competitors, channels and tools",f:[
+ ["comp1","Competitor 1: name, headline, pricing, where you win and lose.","","t"],
+ ["comp2","Competitor 2.","","t"],
+ ["comp3","Competitor 3.","","t"],
+ ["chan","Where do you market, and what is each channel for?","e.g. LinkedIn: awareness. Email: nurture.","t"],
+ ["budget","Monthly budget and time per week.","","i"],
+ ["tools","Tools you use.","","i"]]},
+{g:"9 and 10. Numbers and plan",f:[
+ ["t_reach","Weekly target: audience reached","","i"],["t_fol","Weekly target: new followers and subscribers","","i"],
+ ["t_leads","Weekly target: new leads","","i"],["t_conv","Weekly target: sales conversations","","i"],
+ ["t_cust","Weekly target: new customers","","i"],["t_cpl","Weekly target: cost per lead (if you run ads)","","i"],
+ ["t_cont","Weekly target: pieces of content","","i"],
+ ["plan_goal","This quarter's main goal.","","t"],["plan_camp","Campaigns and launches planned.","","t"],["plan_dates","Key dates.","","t"]]}
+];
+var form=document.getElementById("hqForm"),saved=load(KEYF);
+Q.forEach(function(grp){var fs=document.createElement("fieldset"),lg=document.createElement("legend");lg.textContent=grp.g;fs.appendChild(lg);
+ var rowWrap=null;
+ grp.f.forEach(function(q){
+  var isNum=q[0].indexOf("t_")===0;
+  var l=document.createElement("label");l.setAttribute("for",q[0]);l.textContent=q[1]+" ";
+  if(q[2]){var sp=document.createElement("span");sp.textContent=q[2];l.appendChild(sp)}
+  var el=document.createElement(q[3]==="i"?"input":"textarea");el.id=el.name=q[0];if(q[3]==="T")el.style.minHeight="140px";
+  el.value=saved[q[0]]||"";el.addEventListener("input",function(){saved[q[0]]=el.value;save(KEYF,saved)});
+  fs.appendChild(l);fs.appendChild(el)});
+ form.appendChild(fs)});
+function v(k){var s=(saved[k]||"").trim();return s||"[To confirm]"}
+function lines(k){var s=(saved[k]||"").trim();return s?s.split(/\n+/).map(function(x){return "- "+x.replace(/^[-*]\s*/,"")}).join("\n"):"- [To confirm]"}
+var today=new Date().toISOString().slice(0,10);
+function hdr(t){return "# "+t+"\n\nLast updated: "+today+"\n\n"}
+var FILES=[
+["01-business-and-offer.md",function(){return hdr("01 Business and offer")+"## What we sell and what it costs\n"+v("biz_sell")+"\n\n## How people buy and what's included\n"+v("biz_how")+"\n"}],
+["02-ideal-customer.md",function(){return hdr("02 Ideal customer")+"## Who buys\n"+v("cust_who")+"\n\n## Their problems, in their own words\n"+v("cust_problems")+"\n\n## What makes them act now\n"+v("cust_trigger")+"\n\n## Why they say no\n"+v("cust_no")+"\n"}],
+["03-positioning.md",function(){return hdr("03 Positioning")+"## Category\n"+v("pos_cat")+"\n\n## What makes us different\n"+v("pos_diff")+"\n\n## The one thing we want to be known for\n"+v("pos_known")+"\n"}],
+["04-voice-and-tone.md",function(){return hdr("04 Voice and tone")+"## How we write\n"+v("voice_how")+"\n\n## Words we use\n"+v("voice_use")+"\n\n## Words we never use\n"+v("voice_avoid")+"\n\n## Examples of our best writing\n"+v("voice_samples")+"\n"}],
+["05-proof-bank.md",function(){return hdr("05 Proof bank")+"Sorted by Proof Pyramid level. Only use what is listed here.\n\n## Level 6: Independent\n"+lines("proof6")+"\n\n## Level 5: Named client results\n"+lines("proof5")+"\n\n## Level 4: Our own data\n"+lines("proof4")+"\n\n## Level 3: Specific examples\n"+lines("proof3")+"\n"}],
+["06-approved-claims.md",function(){return hdr("06 Approved claims")+"## Claims we're happy to make\n"+lines("claims_ok")+"\n\n## Off-limits\n"+lines("claims_no")+"\n"}],
+["07-competitors.md",function(){return hdr("07 Competitors")+"Snapshot date: "+today+" (Competitor Watch compares against this each month).\n\n## Competitor 1\n"+v("comp1")+"\n\n## Competitor 2\n"+v("comp2")+"\n\n## Competitor 3\n"+v("comp3")+"\n"}],
+["08-channels-and-tools.md",function(){return hdr("08 Channels and tools")+"## Channels and what each is for\n"+v("chan")+"\n\n## Budget and time\n"+v("budget")+"\n\n## Tools\n"+v("tools")+"\n"}],
+["09-scorecard.md",function(){return hdr("09 Scorecard")+"The scorecard spreadsheet is the source of truth for weekly numbers. Targets below.\n\n| Number | Weekly target |\n|---|---|\n| Audience reached | "+v("t_reach")+" |\n| New followers and subscribers | "+v("t_fol")+" |\n| New leads | "+v("t_leads")+" |\n| Sales conversations | "+v("t_conv")+" |\n| New customers | "+v("t_cust")+" |\n| Cost per lead | "+v("t_cpl")+" |\n| Pieces of content | "+v("t_cont")+" |\n"}],
+["10-plan-and-calendar.md",function(){return hdr("10 Plan and calendar")+"The marketing calendar spreadsheet holds the day-by-day plan.\n\n## This quarter's goal\n"+v("plan_goal")+"\n\n## Campaigns and launches\n"+v("plan_camp")+"\n\n## Key dates\n"+v("plan_dates")+"\n"}]
+];
+// Minimal ZIP writer (no compression) so this page needs no outside libraries.
+var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function u16(a,n){a.push(n&255,(n>>>8)&255)}function u32(a,n){a.push(n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255)}
+function makeZip(files){var enc=new TextEncoder(),out=[],cd=[],off=0,d=new Date(),
+ dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+ files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data),h=[];
+  u32(h,0x04034b50);u16(h,20);u16(h,0x0800);u16(h,0);u16(h,dt);u16(h,dd);u32(h,crc);u32(h,data.length);u32(h,data.length);u16(h,name.length);u16(h,0);
+  out.push(new Uint8Array(h),name,data);
+  var c=[];u32(c,0x02014b50);u16(c,20);u16(c,20);u16(c,0x0800);u16(c,0);u16(c,dt);u16(c,dd);u32(c,crc);u32(c,data.length);u32(c,data.length);u16(c,name.length);u16(c,0);u16(c,0);u16(c,0);u16(c,0);u32(c,0);u32(c,off);
+  cd.push(new Uint8Array(c),name);off+=h.length+name.length+data.length});
+ var size=0;cd.forEach(function(x){size+=x.length});var e=[];u32(e,0x06054b50);u16(e,0);u16(e,0);u16(e,files.length);u16(e,files.length);u32(e,size);u32(e,off);u16(e,0);
+ return new Blob(out.concat(cd,[new Uint8Array(e)]),{type:"application/zip"})}
+document.getElementById("makeHq").addEventListener("click",function(){
+  var files=FILES.map(function(f){return{name:"Marketing-HQ/"+f[0],text:f[1]()}});
+  var blob=makeZip(files),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Marketing-HQ.zip";document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  var miss=files.filter(function(f){return f.text.indexOf("[To confirm]")>-1}).length;
+  document.getElementById("hqMsg").textContent="Done: Marketing-HQ.zip has 10 files"+(miss?" ("+miss+" still have [To confirm] gaps. Fill them in with Claude later, or run this again after adding answers).":".")+" Unzip it, then upload the ten files in step 4.";
+});
+document.getElementById("clearHq").addEventListener("click",function(){
+  if(!confirm("Clear everything you've typed on this page?"))return;
+  try{localStorage.removeItem(KEYF)}catch(e){};saved={};[].forEach.call(form.querySelectorAll("input,textarea"),function(el){el.value=""});
+  document.getElementById("hqMsg").textContent="Cleared."});
+try{var h=location.hostname,seg=location.pathname.split("/")[1];if(/\.github\.io$/.test(h)&&seg){document.getElementById("autoDoc").href="https://github.com/"+h.split(".")[0]+"/"+seg+"/blob/main/docs/AUTOMATION.md"}}catch(e){}
+window.__makeZip=makeZip;
+})();
+</script>
+</body>
+</html>

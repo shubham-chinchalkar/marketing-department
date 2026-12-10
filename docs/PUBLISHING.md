@@ -15,7 +15,7 @@ Using the command line instead:
 git init -b main
 git add .
 git commit -m "Initial release"
-git remote add origin https://github.com/YOUR-USERNAME/marketing-department.git
+git remote add origin https://github.com/Schinchu/marketing-department.git
 git push -u origin main
 ```
 
@@ -23,7 +23,7 @@ git push -u origin main
 
 1. Go to **Settings > Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/docs**, then **Save**.
-3. After a minute the site is live at `https://YOUR-USERNAME.github.io/marketing-department/`.
+3. After a minute the site is live at `https://schinchu.github.io/marketing-department/`.
 4. Put that address in the repository's **About** box and in the README.
 
 ## 3. Make it a template (so people can make private copies)

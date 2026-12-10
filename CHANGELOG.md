@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+- Demo and setup page, reworked: a "before you start" section (plans, time, cost, who it is and isn't for), a diagram of how the pieces fit, a "which skill do I need?" picker, hand-written samples for all 13 skills (was 5), a "your week" routine, a longer help section.
+- HQ builder: groups collapse and show how many questions are answered, a made-up example you can load to see the files, a live preview of any file before download, and an inline confirm instead of a browser pop-up.
+- Fixed unreadable primary buttons in dark mode (white text on a light green background).
+- Accessibility: skip link, main landmark, larger tap targets, reduced-motion and print styles, a status message instead of a live region that re-read each sample.
+- Search and sharing: canonical link, Open Graph and Twitter cards with a share image, theme colour, favicon and structured data.
+- Download links are plain HTML with file sizes, so they work without JavaScript. The automation link no longer depends on the address bar.
+- New tests keep the page consistent with the repository (downloads exist, every skill is listed and has a sample, metadata present, example answers match the form).
+
 ## 1.0.0
 - All 13 skills rewritten. Every skill now carries the Awareness Ladder and Proof Pyramid definitions, so each works when installed on its own.
 - Marketing Team Lead has a working method for every specialist, including the Ops Manager role, and clearer boundaries against overlapping skills.

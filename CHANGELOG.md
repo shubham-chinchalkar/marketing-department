@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Four new skills: Email Sequence Writer, SEO and AI Search Auditor, Content Calendar Planner and Client Report Writer (17 skills in total). Marketing Team Lead now routes to them, and the page has samples, team cards, a picker entry and three new flows for them. Fixes the Team Lead's specialist count.
 - Visual redesign: new indigo and teal palette, dark hero with a department card, sans-serif type, alternating section backgrounds, refreshed cards, buttons and footer, in light and dark mode.
 - New "What your team can do" section: every specialist's jobs, what to give it, what you get, how it works and a copy-ready prompt, plus six step-by-step flows (launch a campaign, a month of content, fix an offer, win a deal, Google Ads, your Monday), how the skills hand work to each other, and what the team does not do.
 - Demo and setup page, reworked: a "before you start" section (plans, time, cost, who it is and isn't for), a diagram of how the pieces fit, a "which skill do I need?" picker, hand-written samples for all 13 skills (was 5), a "your week" routine, a longer help section.

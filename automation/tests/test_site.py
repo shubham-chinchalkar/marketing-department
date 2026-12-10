@@ -55,7 +55,7 @@ class SiteTests(unittest.TestCase):
         cards = set(re.findall(r'id="t-([a-z-]+)"', PAGE))
         self.assertEqual(cards, sources)
         self.assertIn('id="team"', PAGE)
-        self.assertEqual(PAGE.count('class="flowcard card"'), 6)
+        self.assertEqual(PAGE.count('class="flowcard card"'), 9)
 
     def test_no_long_dashes_in_page_text(self):
         self.assertNotIn("—", PAGE)

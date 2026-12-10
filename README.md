@@ -2,7 +2,7 @@
 
 A marketing team inside Claude, for founders, consultants, coaches and small teams who are also running the business.
 
-**13 skills** (specialists), a **guided setup** that writes your Marketing HQ for you, a **Monday routine** and a **scorecard**. About an hour to set up. No coding needed. Free and open source (MIT).
+**17 skills** (specialists), a **guided setup** that writes your Marketing HQ for you, a **Monday routine** and a **scorecard**. About an hour to set up. No coding needed. Free and open source (MIT).
 
 > **New here?** Open the demo and setup page, which walks you through everything: **`docs/index.html`** (live at `https://shubham-chinchalkar.github.io/marketing-department/`). The full written guide is [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
@@ -10,7 +10,7 @@ A marketing team inside Claude, for founders, consultants, coaches and small tea
 
 | Part | What it is |
 |---|---|
-| **13 skills** | Marketing Team Lead, HQ Builder, Brand Guard, Founder Brand Auditor, Repurposer, Conversion Copywriter, Campaign Brief Writer, Offer Designer, Ad Angle Engine, Google Ads Operator, Competitor Watch, Battlecard Builder, Weekly Marketing Review |
+| **17 skills** | Marketing Team Lead, HQ Builder, Brand Guard, Founder Brand Auditor, Repurposer, Conversion Copywriter, Campaign Brief Writer, Offer Designer, Ad Angle Engine, Google Ads Operator, Competitor Watch, Battlecard Builder, Weekly Marketing Review, Email Sequence Writer, SEO and AI Search Auditor, Content Calendar Planner, Client Report Writer |
 | **Marketing HQ** | Ten short files about your business that every skill reads, so output sounds like you and uses your real proof |
 | **Two frameworks** | The Awareness Ladder (who you're talking to) and the Proof Pyramid (what evidence a claim needs), built into every skill |
 | **Scorecard workbook** | Weekly numbers, a marketing calendar and a campaigns tab, with checks built in |

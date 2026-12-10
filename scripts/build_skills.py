@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build installable skill zips from skills-src/.
 
-Usage:  python3 scripts/build_skills.py
+Usage:  python3 scripts/build_skills.py          (build)
+        python3 scripts/build_skills.py --check  (verify zips match sources)
 
 Each skills-src/<name>/SKILL.src.md has {{HQ}}, {{FRAMEWORKS}} and {{STYLE}}
 placeholders that are replaced with the shared blocks in skills-src/_shared/.
@@ -59,7 +60,31 @@ def add_bytes(z: zipfile.ZipFile, arcname: str, data: bytes) -> None:
     z.writestr(info, data)
 
 
+def check() -> int:
+    """Fail if any committed zip's SKILL.md differs from what the sources build.
+    Compares text, not bytes, because compression output varies between machines."""
+    stale = []
+    for name in sorted(p.name for p in SRC.iterdir() if p.is_dir() and not p.name.startswith("_")):
+        want = compose(SRC / name)
+        for folder in (DIST, SITE):
+            z = folder / f"{name}.zip"
+            try:
+                with zipfile.ZipFile(z) as zf:
+                    have = zf.read(f"{name}/SKILL.md").decode("utf-8")
+            except (OSError, KeyError, zipfile.BadZipFile):
+                have = None
+            if have != want:
+                stale.append(str(z.relative_to(ROOT)))
+    if stale:
+        print("Out of date (run: python3 scripts/build_skills.py):\n  " + "\n  ".join(stale), file=sys.stderr)
+        return 1
+    print("All skill zips match their sources.")
+    return 0
+
+
 def main() -> int:
+    if "--check" in sys.argv:
+        return check()
     names = sorted(p.name for p in SRC.iterdir() if p.is_dir() and not p.name.startswith("_"))
     DIST.mkdir(exist_ok=True)
     SITE.mkdir(parents=True, exist_ok=True)

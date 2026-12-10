@@ -50,6 +50,13 @@ class SiteTests(unittest.TestCase):
         example = set(re.findall(r'([a-z0-9_]+):"', re.search(r"var EX=\{(.*?)\};", PAGE, re.S).group(1)))
         self.assertEqual(questions, example)
 
+    def test_team_section_has_a_card_for_every_skill(self):
+        sources = {p.name for p in (ROOT / "skills-src").iterdir() if p.is_dir() and not p.name.startswith("_")}
+        cards = set(re.findall(r'id="t-([a-z-]+)"', PAGE))
+        self.assertEqual(cards, sources)
+        self.assertIn('id="team"', PAGE)
+        self.assertEqual(PAGE.count('class="flowcard card"'), 6)
+
     def test_no_long_dashes_in_page_text(self):
         self.assertNotIn("—", PAGE)
         self.assertNotIn("–", PAGE)

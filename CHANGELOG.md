@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Visual redesign: new indigo and teal palette, dark hero with a department card, sans-serif type, alternating section backgrounds, refreshed cards, buttons and footer, in light and dark mode.
+- New "What your team can do" section: every specialist's jobs, what to give it, what you get, how it works and a copy-ready prompt, plus six step-by-step flows (launch a campaign, a month of content, fix an offer, win a deal, Google Ads, your Monday), how the skills hand work to each other, and what the team does not do.
 - Demo and setup page, reworked: a "before you start" section (plans, time, cost, who it is and isn't for), a diagram of how the pieces fit, a "which skill do I need?" picker, hand-written samples for all 13 skills (was 5), a "your week" routine, a longer help section.
 - HQ builder: groups collapse and show how many questions are answered, a made-up example you can load to see the files, a live preview of any file before download, and an inline confirm instead of a browser pop-up.
 - Fixed unreadable primary buttons in dark mode (white text on a light green background).

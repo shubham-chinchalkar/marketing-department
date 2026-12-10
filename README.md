@@ -4,7 +4,7 @@ A marketing team inside Claude, for founders, consultants, coaches and small tea
 
 **13 skills** (specialists), a **guided setup** that writes your Marketing HQ for you, a **Monday routine** and a **scorecard**. About an hour to set up. No coding needed. Free and open source (MIT).
 
-> **New here?** Open the demo and setup page, which walks you through everything: **`docs/index.html`** (once published, it's at `https://schinchu.github.io/marketing-department/`). The full written guide is [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
+> **New here?** Open the demo and setup page, which walks you through everything: **`docs/index.html`** (live at `https://shubham-chinchalkar.github.io/marketing-department/`). The full written guide is [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
 ## What you get
 
